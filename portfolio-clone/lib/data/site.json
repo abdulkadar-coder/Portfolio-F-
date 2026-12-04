@@ -1,0 +1,43 @@
+{
+  "name": "Syed Abdul Kadar",
+  "role": "Security Researcher · Bug Bounty Hunter · CTF Player",
+  "url": "https://syedabdulkadar.dev",
+  "email": "syedabdulkadar8@gmail.com",
+  "location": "India",
+  "availability": "Open to security roles & bug bounty",
+  "portfolioYears": "2024—2026",
+  "socials": [
+    {
+      "label": "Email",
+      "value": "syedabdulkadar8@gmail.com",
+      "href": "mailto:syedabdulkadar8@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "Syed Abdul Kadar",
+      "href": "https://www.linkedin.com/in/syed-abdul-kadar-382522328/"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Achievements",
+      "href": "/work"
+    },
+    {
+      "label": "Notes",
+      "href": "/notes"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Partner",
+      "href": "/partner"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ]
+}

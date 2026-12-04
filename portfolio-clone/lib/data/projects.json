@@ -1,0 +1,310 @@
+[
+  {
+    "id": 1,
+    "slug": "kidz-cubicle",
+    "title": "Kidz Cubicle",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Bug Bounty · Proof Available",
+    "industry": "Responsible Disclosure",
+    "categories": [
+      "Bug Bounty"
+    ],
+    "description": "Verified security vulnerability discovery and responsible disclosure for Kidz Cubicle, backed by archived proof.",
+    "overview": "Identified and responsibly reported a security vulnerability on Kidz Cubicle with reproducible proof of concept and remediation notes.",
+    "role": [
+      "Vulnerability Research",
+      "Responsible Disclosure",
+      "Proof of Concept"
+    ],
+    "status": "live",
+    "proof": true,
+    "featured": true,
+    "founder": false,
+    "order": 1,
+    "hero": "light",
+    "seed": 101,
+    "accent": "blue",
+    "cover": "/notes/kidz-cubicle/price-manipulation-report.png"
+  },
+  {
+    "id": 2,
+    "slug": "decko-ai",
+    "title": "Decko AI",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Bug Bounty · Proof Available",
+    "industry": "AI Platform Security",
+    "categories": [
+      "Bug Bounty"
+    ],
+    "description": "Verified security finding and responsible disclosure for Decko AI, documented with reproduction proof.",
+    "overview": "Assessed Decko AI's web surface, documented a security flaw with step-by-step reproduction proof, and submitted a responsible disclosure report.",
+    "role": [
+      "Web Application Security",
+      "Responsible Disclosure",
+      "Proof of Concept"
+    ],
+    "status": "live",
+    "proof": true,
+    "featured": true,
+    "founder": false,
+    "order": 2,
+    "hero": "light",
+    "seed": 202,
+    "accent": "violet",
+    "cover": "/notes/decko-ai/orthanc-study-response.png"
+  },
+  {
+    "id": 3,
+    "slug": "pharmafist",
+    "title": "Pharmafist",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Bug Bounty · Proof Available",
+    "industry": "Healthcare / E-Commerce Security",
+    "categories": [
+      "Bug Bounty"
+    ],
+    "description": "Verified bug bounty submission for Pharmafist with documented proof of concept.",
+    "overview": "Conducted security testing on Pharmafist, isolated a valid vulnerability, and archived full verification proof for responsible reporting.",
+    "role": [
+      "Security Testing",
+      "Vulnerability Reporting",
+      "Proof of Concept"
+    ],
+    "status": "live",
+    "proof": true,
+    "featured": true,
+    "founder": false,
+    "order": 3,
+    "hero": "light",
+    "seed": 303,
+    "accent": "terracotta",
+    "cover": "/notes/pharmafist/cross-tenant-pharmacies.png"
+  },
+  {
+    "id": 4,
+    "slug": "carenium",
+    "title": "Carenium",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Bug Bounty · Proof Available",
+    "industry": "Digital Platform Security",
+    "categories": [
+      "Bug Bounty"
+    ],
+    "description": "Verified bug bounty finding on Carenium, backed by reproducible proof and disclosure documentation.",
+    "overview": "Reported a validated security issue on Carenium with clear reproduction evidence and impact notes.",
+    "role": [
+      "Bug Bounty",
+      "Impact Analysis",
+      "Proof of Concept"
+    ],
+    "status": "live",
+    "proof": true,
+    "featured": false,
+    "founder": false,
+    "order": 4,
+    "hero": "light",
+    "seed": 404,
+    "accent": "sage",
+    "cover": "/notes/carenium/profiles-api-response.png"
+  },
+  {
+    "id": 5,
+    "slug": "snowkingdom",
+    "title": "Snowkingdom",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Bug Bounty · Proof Available",
+    "industry": "Web Platform Security",
+    "categories": [
+      "Bug Bounty"
+    ],
+    "description": "Verified vulnerability discovery on Snowkingdom, documented with archived proof.",
+    "overview": "Identified and documented a security vulnerability on Snowkingdom with full reproduction proof ready for verification.",
+    "role": [
+      "Vulnerability Discovery",
+      "Responsible Disclosure",
+      "Proof of Concept"
+    ],
+    "status": "live",
+    "proof": true,
+    "featured": false,
+    "founder": false,
+    "order": 5,
+    "hero": "light",
+    "seed": 505,
+    "accent": "pink",
+    "cover": "/notes/snowkingdom/sql-injection-enumeration.png"
+  },
+  {
+    "id": 6,
+    "slug": "iitm-hackathon",
+    "title": "Hackathon 2025",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Hackathon · NCSRC at IIT Madras",
+    "industry": "Cybersecurity Competition",
+    "categories": [
+      "Hackathon"
+    ],
+    "description": "Competed in a cybersecurity hackathon organised by the National Cyber Security Research Council (NCSRC) at IIT Madras.",
+    "overview": "Worked through competitive cybersecurity challenges in a team, applying a structured approach to problem solving and documenting the method behind each attempt.",
+    "role": [
+      "Hackathon Participant",
+      "Cybersecurity Challenges",
+      "Team Problem Solving"
+    ],
+    "status": "live",
+    "proof": false,
+    "featured": false,
+    "founder": false,
+    "order": 6,
+    "hero": "light",
+    "seed": 606,
+    "accent": "blue",
+    "cover": "/notes/iitm-hackathon/certificate.png"
+  },
+  {
+    "id": 7,
+    "slug": "srm-bytebeat",
+    "title": "ByteBeat 2025",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "CTF · SRM Institute of Science and Technology",
+    "industry": "Capture The Flag",
+    "categories": [
+      "CTF"
+    ],
+    "description": "Took part in ByteBeat 2025, a CTF and cybersecurity event series by the Department of Networking and Communications at SRM Institute of Science and Technology.",
+    "overview": "Worked through CTF and cybersecurity-focused challenges, ranking tasks by confidence and recording the evidence behind each attempt.",
+    "role": [
+      "CTF Competitor",
+      "Cybersecurity Challenges",
+      "Evidence Notes"
+    ],
+    "status": "live",
+    "proof": false,
+    "featured": false,
+    "founder": false,
+    "order": 7,
+    "hero": "light",
+    "seed": 707,
+    "accent": "pink",
+    "cover": "/notes/srm-bytebeat/certificate.jpg"
+  },
+  {
+    "id": 8,
+    "slug": "into-the-void-2",
+    "title": "Into the Void 2.0",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "CTF · Exploit at Chennai Institute of Technology",
+    "industry": "International Capture The Flag",
+    "categories": [
+      "CTF"
+    ],
+    "description": "Competed in Into the Void 2.0, an international-level Capture The Flag event organised by Exploit at Chennai Institute of Technology, as part of Team P4X7.",
+    "overview": "Worked through an international CTF challenge board with Team P4X7, sharing partial findings and documenting the approach behind each attempt.",
+    "role": [
+      "CTF Competitor",
+      "Team P4X7",
+      "Technical Write-ups"
+    ],
+    "status": "live",
+    "proof": false,
+    "featured": false,
+    "founder": false,
+    "order": 8,
+    "hero": "light",
+    "seed": 808,
+    "accent": "violet",
+    "cover": "/notes/into-the-void-2/certificate.jpeg"
+  },
+  {
+    "id": 9,
+    "slug": "nullclass-internship",
+    "title": "Nullclass",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Internship · Cybersecurity & Web Application Security",
+    "industry": "Web Application Security",
+    "categories": [
+      "Internship"
+    ],
+    "description": "Cybersecurity training with hands-on project work focused on testing real web applications and strengthening practical vulnerability-testing skills.",
+    "overview": "Completed practical web application security training at Nullclass, testing real application behaviour and documenting reproducible findings.",
+    "role": [
+      "Web Application Security",
+      "Vulnerability Testing",
+      "Technical Reporting"
+    ],
+    "status": "live",
+    "proof": false,
+    "featured": false,
+    "founder": false,
+    "order": 9,
+    "hero": "light",
+    "seed": 909,
+    "accent": "blue",
+    "cover": "/notes/nullclass-internship/certificate.png"
+  },
+  {
+    "id": 10,
+    "slug": "extazee-networks",
+    "title": "Extazee Software Solution",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Internship · Network Security",
+    "industry": "Network Security",
+    "categories": [
+      "Internship"
+    ],
+    "description": "Network security internship covering networking concepts, security practices and practical exposure to real-world cybersecurity environments.",
+    "overview": "Completed a network security internship at Extazee Software Solution, connecting networking concepts with the security practices used in real environments.",
+    "role": [
+      "Network Security",
+      "Networking Concepts",
+      "Security Practices"
+    ],
+    "status": "live",
+    "proof": false,
+    "featured": false,
+    "founder": false,
+    "order": 10,
+    "hero": "light",
+    "seed": 1010,
+    "accent": "sage",
+    "cover": "/notes/extazee-networks/certificate.png"
+  },
+  {
+    "id": 11,
+    "slug": "dg-interns-hub",
+    "title": "DG Interns Hub",
+    "year": "2025",
+    "yearNum": 2025,
+    "category": "Internship · Cybersecurity Project",
+    "industry": "Project-based Cybersecurity",
+    "categories": [
+      "Internship"
+    ],
+    "description": "Project-based cybersecurity internship focused on hands-on security concepts, practical implementation and real-world problem solving.",
+    "overview": "Completed a project-based cybersecurity internship at DG Interns Hub, applying security concepts through implementation, testing and review.",
+    "role": [
+      "Cybersecurity Project",
+      "Practical Implementation",
+      "Problem Solving"
+    ],
+    "status": "live",
+    "proof": false,
+    "featured": false,
+    "founder": false,
+    "order": 11,
+    "hero": "light",
+    "seed": 1111,
+    "accent": "terracotta",
+    "cover": "/notes/dg-interns-hub/certificate.jpeg"
+  }
+]

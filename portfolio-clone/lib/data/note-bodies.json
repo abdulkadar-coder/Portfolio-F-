@@ -1,0 +1,1083 @@
+{
+  "carenium": [
+    {
+      "type": "summary",
+      "title": "A public key, an open database",
+      "html": "Carenium's website talked directly to a Supabase database. The key it used was visible in the browser, but the database rules that should have limited what that key could read were not enforced. I could request the <strong>profiles</strong> table directly and receive real customer records — names, emails, phone numbers, dates of birth, policy numbers, Aadhaar and PAN — instead of an access-denied error.",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "Carenium web app · Supabase REST API"
+        },
+        {
+          "label": "Issue",
+          "value": "Public API key with missing Row Level Security"
+        },
+        {
+          "label": "Data exposed",
+          "value": "34 profile records with identity and insurance fields"
+        },
+        {
+          "label": "Evidence",
+          "value": "Intercepted request, direct cURL response (masked)"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I found"
+    },
+    {
+      "type": "paragraph",
+      "html": "Instead of only clicking through the site, I opened Burp Suite and watched how the frontend talked to its backend. The requests went straight to a Supabase project, and the project URL and anon API key were visible in the traffic. That is normal for Supabase apps — the key is designed to be public — but it means the database rules have to do the protecting."
+    },
+    {
+      "type": "paragraph",
+      "html": "I tested the backend directly with cURL so the browser could not hide what was happening. The <code>profiles</code> endpoint accepted the key and returned structured JSON instead of an error. The records included <strong>email</strong>, <strong>full_name</strong>, <strong>mobile</strong>, <strong>date_of_birth</strong>, <strong>blood_group</strong>, <strong>policy_number</strong>, <strong>aadhar_number</strong> and <strong>pan_number</strong>."
+    },
+    {
+      "type": "figure",
+      "src": "/notes/carenium/supabase-profile-fields.png",
+      "alt": "Profiles resource fields exposed through the Supabase REST API",
+      "caption": "The profiles resource exposed identity and insurance fields, including email, Aadhaar, PAN and policy details.",
+      "narrow": true
+    },
+    {
+      "type": "paragraph",
+      "html": "A second request returned <strong>34 profile records</strong>. I masked the personal values before keeping the screenshot, so the evidence shows the behaviour without publishing anyone's data."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I tested it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Configured Burp Suite to intercept the site's HTTP traffic.",
+        "Identified the Supabase project URL and anon key in the requests.",
+        "Sent a direct request to the Supabase REST API with cURL, outside the browser.",
+        "Requested the profiles resource and inspected the JSON schema.",
+        "Repeated the request and captured a masked response containing 34 records.",
+        "Compared the behaviour with what correct Row Level Security should allow."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why it matters"
+    },
+    {
+      "type": "paragraph",
+      "html": "The exposed fields are enough to identify a person and their insurance details. That is a direct privacy risk and makes phishing or identity fraud easier. The key itself was not the bug — the missing database authorisation was."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to fix it"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Enable Row Level Security on every table that holds user data.",
+        "Add policies so an anonymous key can only read the rows it is meant to read — or none at all.",
+        "Never rely on a key being hard to find in the frontend.",
+        "Test the API with the public key and confirm unauthorised rows are rejected.",
+        "Review the other Supabase tables for the same misconfiguration."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Technical details"
+    },
+    {
+      "type": "paragraph",
+      "html": "The finding had two layers: client-side exposure of the Supabase project configuration and inadequate server-side database authorisation. Supabase anon keys are not inherently secret, but they must be paired with correctly configured <strong>Row Level Security</strong> policies. Here, the REST API returned profile rows instead of denying the request."
+    },
+    {
+      "type": "figure",
+      "src": "/notes/carenium/profiles-api-response.png",
+      "alt": "Direct cURL response from the Supabase profiles REST endpoint",
+      "caption": "A direct cURL request to the Supabase REST API returned 34 profile records. Personal values are masked in the retained evidence."
+    },
+    {
+      "type": "paragraph",
+      "html": "The potential consequences included unauthorised disclosure of personal, identity and insurance information. I preserved the intercepted request, the direct API response and the masked terminal screenshot as evidence, then submitted the finding through responsible disclosure. The report was acknowledged."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "HTTP traffic interception with Burp Suite",
+        "Supabase REST API testing",
+        "Direct API testing with cURL",
+        "JSON and database schema analysis",
+        "Row Level Security assessment",
+        "Sensitive-data handling and redaction",
+        "Responsible disclosure"
+      ]
+    }
+  ],
+  "snowkingdom": [
+    {
+      "type": "summary",
+      "title": "One parameter, the whole database",
+      "html": "A page parameter called <code>location_id</code> was placed into a database query without safe handling. By changing that value, I could make the database answer questions it should never answer — including its version, its table names and how many rows each table held. The database contained bookings, contact details, payment references and partner information.",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "Snow Kingdom · /action.php"
+        },
+        {
+          "label": "Issue",
+          "value": "SQL injection in the location_id parameter"
+        },
+        {
+          "label": "Database",
+          "value": "MariaDB 10.6.4 · sk2021web · 47 tables"
+        },
+        {
+          "label": "Data at risk",
+          "value": "Bookings, mail logs, leads, coupons, users, payment metadata"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I found"
+    },
+    {
+      "type": "paragraph",
+      "html": "I looked at how the site handled the <code>location_id</code> value on <code>/action.php</code>. It was passed into the backend query without proper separation between code and user input. That is the classic condition for SQL injection."
+    },
+    {
+      "type": "paragraph",
+      "html": "I confirmed it with controlled inputs and watched how the database responded. The backend identified itself as <strong>MariaDB 10.6.4</strong>. The database name was <strong>sk2021web</strong>, roughly <strong>770.66 MB</strong>, with <strong>47 tables</strong>."
+    },
+    {
+      "type": "paragraph",
+      "html": "The table names described the business: <code>t_booking</code>, <code>t_mail_log</code>, <code>t_lead_status</code>, <code>t_access_log</code>, <code>t_lead</code>, <code>t_payments_webhooks</code>, <code>t_feedback_enquiry</code>, <code>t_special_occasions_booking</code>, <code>t_coupons</code> and <code>t_users</code>. Several tables were large — <code>t_booking</code> held <strong>50,721</strong> records and <code>t_mail_log</code> held <strong>33,119</strong>."
+    },
+    {
+      "type": "figure",
+      "src": "/notes/snowkingdom/sql-injection-enumeration.png",
+      "alt": "Sanitized SQL injection enumeration summary for Snow Kingdom",
+      "caption": "The sanitized enumeration summary: MariaDB 10.6.4, the sk2021web database, 47 tables, exact row counts and masked samples. Personal and financial values are redacted."
+    },
+    {
+      "type": "paragraph",
+      "html": "I masked personal and financial values in the retained evidence. The point of the proof is to show what the database allowed, not to publish customer data."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I tested it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Mapped the request structure for /action.php.",
+        "Identified location_id as a value that influenced the database query.",
+        "Sent controlled SQL injection probes and compared the responses.",
+        "Enumerated the database engine, name, size and table count.",
+        "Listed table names and row counts.",
+        "Classified the exposed data categories and redacted the samples."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why it matters"
+    },
+    {
+      "type": "paragraph",
+      "html": "SQL injection can let an attacker read or change data far beyond the intended page. Here the database held booking records, contact details, payment references, bank and IFSC information, and partner PAN or GST details. Even without dumping every row, being able to enumerate the schema is a serious warning sign."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to fix it"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Use parameterised queries or prepared statements for every database call.",
+        "Validate location_id as an integer and reject anything else.",
+        "Give the application a least-privilege database account.",
+        "Add a WAF rule as defence in depth, not as the only fix.",
+        "Review logs for earlier exploitation attempts."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Technical details"
+    },
+    {
+      "type": "paragraph",
+      "html": "The vulnerable input allowed database-level information disclosure through an application parameter. The collected evidence covered database identification, table and row-count enumeration, and the presence of sensitive data categories including customer emails, mobile numbers, payment transaction identifiers, lead contacts, bank account and IFSC information, and partner PAN or GST values."
+    },
+    {
+      "type": "paragraph",
+      "html": "The evidence demonstrates enumeration and sensitive-data presence. The exact extraction volume should be read from the retained proof rather than inferred from the schema alone."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Backend endpoint and parameter analysis",
+        "SQL injection identification",
+        "Database engine and version identification",
+        "Database structure and row-count enumeration",
+        "Sensitive-data classification",
+        "Evidence collection and sanitisation",
+        "Database security impact assessment"
+      ]
+    }
+  ],
+  "kidz-cubicle": [
+    {
+      "type": "summary",
+      "title": "The browser was naming the price",
+      "html": "The purchase flow trusted the browser to say what a package cost. I could change the price fields in the request before the server processed the purchase, and the backend did not recalculate the amount from its own records. The integrity of the transaction depended on the customer's own browser.",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "Kidz Cubicle purchase workflow"
+        },
+        {
+          "label": "Issue",
+          "value": "Client-controlled pricing / broken business logic"
+        },
+        {
+          "label": "Fields affected",
+          "value": "Package price, subtotal, discount, final total"
+        },
+        {
+          "label": "Evidence",
+          "value": "Captured purchase request showing modified values"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I found"
+    },
+    {
+      "type": "paragraph",
+      "html": "I followed the full customer journey — registration, profile, package selection and purchase — rather than testing one endpoint in isolation. I wanted to see which values the application trusted and where the final amount was calculated."
+    },
+    {
+      "type": "paragraph",
+      "html": "In Burp Suite I watched the purchase request. It carried package identifiers, package names, price, subtotal, discount and total. All of those values came from the client. Package selection can legitimately come from the browser, but the authoritative price must come from the server."
+    },
+    {
+      "type": "paragraph",
+      "html": "When I changed the purchase values, the backend accepted them. That is an insecure business-logic flaw. It does not require an injection bug or a stolen password — it uses the application's own purchase workflow."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I tested it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Completed a normal customer flow and captured the purchase request.",
+        "Mapped every pricing field in the request body.",
+        "Changed price-related values while keeping the rest of the request valid.",
+        "Replayed the request and observed how the backend handled the modified amount.",
+        "Compared the displayed price with the submitted price.",
+        "Assessed whether the change was accepted at purchase-record level or only in the interface."
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "/notes/kidz-cubicle/price-manipulation-report.png",
+      "alt": "Kidz Cubicle proof of concept showing client-controlled package price, subtotal and final total",
+      "caption": "Archived proof from the purchase workflow: the request carries package price, subtotal, discount and final total, and the backend accepted the modified amount instead of recalculating it from trusted records."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why it matters"
+    },
+    {
+      "type": "paragraph",
+      "html": "Pricing is a trust boundary. If a customer can decide what they pay, the business can lose money on every order. The same weakness can also corrupt reporting, invoices and stock calculations."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to fix it"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Recalculate prices and totals on the server from trusted package records.",
+        "Treat client-supplied price fields as untrusted input — ignore or reject them.",
+        "Validate discounts and coupons server-side.",
+        "Add authorisation checks around purchase creation.",
+        "Log price changes for review."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Technical details"
+    },
+    {
+      "type": "paragraph",
+      "html": "My earlier API investigation identified the purchase workflow's <code>create_purchase</code> operation and the associated payment operations. The important distinction is whether the backend only accepted an altered purchase record or whether the altered amount reached the payment transaction. Those are different levels of demonstrated impact, and the report keeps that boundary explicit."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "End-to-end application workflow analysis",
+        "Burp Suite request interception",
+        "Purchase API structure analysis",
+        "Client-side versus server-side trust boundaries",
+        "Business logic vulnerability identification",
+        "Pricing and transaction integrity assessment",
+        "Financial impact analysis"
+      ]
+    }
+  ],
+  "decko-ai": [
+    {
+      "type": "summary",
+      "title": "A medical study anyone could ask for",
+      "html": "A medical imaging API returned detailed study information for a patient when I requested a study ID directly. The response included patient name, ID, birth date and sex, plus the study description, institution and referring physician. The issue was not a leaked password — it was a missing object-level access check on the imaging endpoint.",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "zfp-direct.decko.ai · Orthanc imaging service"
+        },
+        {
+          "label": "Endpoint",
+          "value": "/orthanc/studies/{study-id}"
+        },
+        {
+          "label": "Data exposed",
+          "value": "Patient identifiers plus study and institution metadata"
+        },
+        {
+          "label": "Evidence",
+          "value": "Redacted JSON response"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I found"
+    },
+    {
+      "type": "paragraph",
+      "html": "I looked at the backend services behind Decko AI, especially the ones handling medical imaging studies and their metadata."
+    },
+    {
+      "type": "paragraph",
+      "html": "I found an Orthanc service on <code>zfp-direct.decko.ai</code> with a <code>/orthanc/studies/{study-id}</code> resource. Orthanc is a medical imaging server, so its responses can contain patient and study metadata even when no image file is downloaded."
+    },
+    {
+      "type": "paragraph",
+      "html": "I requested a study directly with cURL. The JSON contained <strong>PatientName</strong>, <strong>PatientID</strong>, <strong>PatientBirthDate</strong>, <strong>PatientSex</strong>, <strong>StudyDescription</strong>, <strong>StudyDate</strong>, <strong>StudyTime</strong>, <strong>InstitutionName</strong> and <strong>ReferringPhysicianName</strong>, plus nested <strong>MainDicomTags</strong>, <strong>PatientMainDicomTags</strong> and <strong>Series</strong> objects."
+    },
+    {
+      "type": "figure",
+      "src": "/notes/decko-ai/orthanc-study-response.png",
+      "alt": "Redacted Orthanc study response from the Decko AI imaging API",
+      "caption": "The Orthanc study response exposed PatientMainDicomTags, MainDicomTags, study description, institution and series metadata. Patient values are redacted in the retained evidence."
+    },
+    {
+      "type": "paragraph",
+      "html": "I redacted the patient values before keeping the screenshot. The response structure and the categories of data are still visible."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I tested it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Mapped the imaging-related hosts and endpoints.",
+        "Identified the Orthanc study resource pattern.",
+        "Requested a study ID directly with cURL, outside the frontend.",
+        "Inspected the nested JSON for patient and study fields.",
+        "Confirmed the response returned identifiable metadata.",
+        "Redacted sensitive values and preserved the response structure."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why it matters"
+    },
+    {
+      "type": "paragraph",
+      "html": "Medical metadata can identify a person and reveal where and when they were treated. That is sensitive even if the image itself is never downloaded. Access should be checked per patient and per study, not just by knowing a study ID."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to fix it"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Enforce authentication and object-level authorisation on every study and series.",
+        "Check that the requester is allowed to see that patient and study.",
+        "Do not rely on study IDs being hard to guess.",
+        "Return only the fields the client actually needs.",
+        "Log and monitor study access."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Technical details"
+    },
+    {
+      "type": "paragraph",
+      "html": "The response contained nested DICOM-style metadata linking a study to patient and institutional information. The final classification depends on whether the endpoint was reachable without authentication or whether an authenticated user could read another user's study. That distinction decides whether the issue is unauthenticated information disclosure or broken access control, and the report keeps it explicit."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Medical imaging API investigation",
+        "Orthanc resource structure analysis",
+        "Direct REST API testing with cURL",
+        "JSON and nested metadata inspection",
+        "Patient-identifiable information discovery",
+        "Medical data privacy assessment",
+        "Sensitive evidence redaction"
+      ]
+    }
+  ],
+  "pharmafist": [
+    {
+      "type": "summary",
+      "title": "One login, nine other pharmacies",
+      "html": "A Pharmacy Admin account could list pharmacies belonging to other tenants. The individual pharmacy endpoint correctly returned <strong>403</strong>, and requests without a token returned <strong>401</strong> — but the collection endpoint returned nine pharmacy records with owner contact and business details. Authentication worked; tenant filtering did not.",
+      "facts": [
+        {
+          "label": "Target",
+          "value": "Pharmafist Manage · GET /api/v1/pharmacies"
+        },
+        {
+          "label": "Issue",
+          "value": "Cross-tenant BOLA on a collection endpoint"
+        },
+        {
+          "label": "Returned",
+          "value": "9 pharmacy records · 28 fields"
+        },
+        {
+          "label": "Controls",
+          "value": "401 without token · 403 on individual object"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I found"
+    },
+    {
+      "type": "paragraph",
+      "html": "I created a legitimate Pharmacy Admin test account and watched how the app authenticated its API calls. The login returned a session token, which I reused with cURL so I could test the API directly."
+    },
+    {
+      "type": "paragraph",
+      "html": "<code>GET /api/v1/pharmacies</code> returned a collection of pharmacy records, not just my own. The objects included pharmacy IDs, names, owner emails, phone numbers, alternate phone numbers, addresses, city and state, verification status and other business metadata."
+    },
+    {
+      "type": "paragraph",
+      "html": "The contrast mattered: requesting another tenant's pharmacy by ID returned <strong>403 Forbidden</strong>, and requesting the collection without a token returned <strong>401 Unauthorized</strong>. The collection endpoint was the one missing tenant filtering."
+    },
+    {
+      "type": "figure",
+      "src": "/notes/pharmafist/cross-tenant-pharmacies.png",
+      "alt": "Redacted cross-tenant pharmacy listing response from the Pharmafist API",
+      "caption": "The redacted console record: nine pharmacy records and 28 fields returned to an authenticated Pharmacy Admin token, alongside the 401 and 403 control checks. Contact and business values are redacted."
+    },
+    {
+      "type": "paragraph",
+      "html": "I recorded nine records and 28 fields, with contact and business values redacted. The evidence shows records from different geographic locations, not just the test account's own pharmacy."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I tested it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Created a Pharmacy Admin test account.",
+        "Captured the login response and extracted the bearer token.",
+        "Replayed GET /api/v1/pharmacies with the token.",
+        "Compared the returned records with the test account's own tenant.",
+        "Requested an individual pharmacy belonging to another tenant and received 403.",
+        "Requested the collection without a token and received 401.",
+        "Redacted the evidence and wrote the report."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Why it matters"
+    },
+    {
+      "type": "paragraph",
+      "html": "An ordinary tenant account could collect contact and business information about unrelated pharmacies. That is useful for phishing, social engineering and further reconnaissance. The bug required only a normal login — not administrative access."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How to fix it"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Derive tenant ownership from the authenticated server-side identity.",
+        "Filter every collection query by tenant, not just individual lookups.",
+        "Add automated tests that request cross-tenant IDs and expect 403 or an empty result.",
+        "Apply the same check to related resources such as orders, staff and inventory.",
+        "Keep 401 and 403 behaviour consistent across endpoints."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Technical details"
+    },
+    {
+      "type": "paragraph",
+      "html": "The finding was an authenticated cross-tenant authorisation failure, not a public endpoint. The report documented the affected endpoint, prerequisites, reproduction sequence, sanitised JSON responses, the 401 and 403 control checks, impact and remediation guidance. The full report is retained as <em>Pharmafist_BOLA_Vulnerability_Report_Final.pdf</em>."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Authenticated API testing",
+        "JWT-based session analysis",
+        "API endpoint enumeration",
+        "Tenant isolation assessment",
+        "Broken Object Level Authorization (BOLA)",
+        "Comparative authorisation testing",
+        "HTTP response analysis (401 versus 403)",
+        "Responsible vulnerability disclosure"
+      ]
+    }
+  ],
+  "into-the-void-2": [
+    {
+      "type": "summary",
+      "title": "An international CTF, a team, and a clock",
+      "html": "Into the Void 2.0 was an international-level Capture The Flag competition organised by Exploit at Chennai Institute of Technology. I competed as part of Team P4X7, working through the challenge board under time pressure and learning from every attempt.",
+      "facts": [
+        {
+          "label": "Event",
+          "value": "Into the Void 2.0"
+        },
+        {
+          "label": "Organiser",
+          "value": "Exploit · Chennai Institute of Technology"
+        },
+        {
+          "label": "Team",
+          "value": "P4X7"
+        },
+        {
+          "label": "Format",
+          "value": "International team CTF"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What the event was"
+    },
+    {
+      "type": "paragraph",
+      "html": "A CTF is a set of security puzzles with no tidy scope. Each challenge starts with an unknown, and the scoreboard keeps moving while you decide whether to stay with a problem or hand it to a teammate. The format rewards both technical knowledge and the discipline to stop, explain what you have ruled out, and choose the next test."
+    },
+    {
+      "type": "paragraph",
+      "html": "Competing internationally added a second layer: the challenges were varied, and the team had to communicate clearly enough to split work without losing context. The useful habit was to share partial findings early instead of disappearing into one attempt."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I approached it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Read the full board before starting, so the team could plan instead of reacting to the first challenge.",
+        "Split categories with Team P4X7 and agreed on a shared place to record progress.",
+        "Started where I could move fastest, then moved to unfamiliar categories with a teammate.",
+        "Timeboxed each attempt and wrote down the theory, the request, and the result before moving on.",
+        "Shared partial findings so a half-solved task could become a complete solve.",
+        "Wrote a short method note afterwards so the lesson stayed useful beyond the event."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I learned"
+    },
+    {
+      "type": "paragraph",
+      "html": "The biggest lesson was about process. A promising lead is not the same as evidence, and a good team is faster when everyone can see what has already been tried. Keeping notes during the event made the team more effective and made the work easier to review afterwards."
+    },
+    {
+      "type": "paragraph",
+      "html": "It also made the connection to real security work obvious. A challenge is compressed, but the habits are the same: understand the target, form a hypothesis, collect evidence, and document the result so another person can follow it."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills practised"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Capture The Flag problem solving",
+        "Triage and timeboxing under pressure",
+        "Web and application security testing",
+        "Forensic and evidence-based reasoning",
+        "Team communication and shared note-taking",
+        "Technical documentation"
+      ]
+    }
+  ],
+  "iitm-hackathon": [
+    {
+      "type": "summary",
+      "title": "A competitive cybersecurity event at IIT Madras",
+      "html": "Hackathon 2025 was organised by the National Cyber Security Research Council (NCSRC) at IIT Madras. The event focused on cybersecurity problem-solving and competitive technical challenges, and gave me a chance to apply what I already knew in a team setting.",
+      "facts": [
+        {
+          "label": "Event",
+          "value": "Hackathon 2025"
+        },
+        {
+          "label": "Organiser",
+          "value": "NCSRC at IIT Madras"
+        },
+        {
+          "label": "Focus",
+          "value": "Cybersecurity problem-solving"
+        },
+        {
+          "label": "Format",
+          "value": "Competitive hackathon"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What the event was"
+    },
+    {
+      "type": "paragraph",
+      "html": "The event brought participants together around cybersecurity challenges rather than a single product brief. The work was about reading a problem, forming a theory, testing it, and explaining the result clearly. That is close to the rhythm of real security testing, where the first idea is rarely the one that works."
+    },
+    {
+      "type": "paragraph",
+      "html": "Working in a team was part of the point. Different people noticed different details, and the useful habit was to compare findings early instead of spending the whole event on one path."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I approached it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Listened to the brief and mapped the available challenges before choosing a starting point.",
+        "Agreed on a split with teammates so the obvious areas were covered in parallel.",
+        "Started with the areas where I could test an idea quickly and get a clear result.",
+        "Timeboxed each attempt and recorded the theory, the test, and the outcome.",
+        "Shared partial findings and asked for a second opinion when a task stalled.",
+        "Summarised the method behind each attempt while the details were still fresh."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I learned"
+    },
+    {
+      "type": "paragraph",
+      "html": "Competitive events compress the feedback loop. You find out quickly whether your reasoning holds, and you learn to separate a promising lead from a dead end. The most valuable part was not a single answer but the process of getting there and explaining it to other people."
+    },
+    {
+      "type": "paragraph",
+      "html": "It also made me more comfortable with unfamiliar problems. A clear method travels better than a memorised tool, and that is the part I carried into my own testing work."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills practised"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Cybersecurity problem solving",
+        "Structured triage and prioritisation",
+        "Team communication",
+        "Evidence-based reasoning",
+        "Time management under pressure",
+        "Technical note-taking"
+      ]
+    }
+  ],
+  "srm-bytebeat": [
+    {
+      "type": "summary",
+      "title": "CTF and cybersecurity challenges at SRM",
+      "html": "ByteBeat 2025 was an event series organised by the Department of Networking and Communications at SRM Institute of Science and Technology. I took part in CTF and cybersecurity-focused challenges, and recorded the method behind each task rather than only the final answer.",
+      "facts": [
+        {
+          "label": "Event",
+          "value": "ByteBeat 2025"
+        },
+        {
+          "label": "Organiser",
+          "value": "SRM Department of Networking and Communications"
+        },
+        {
+          "label": "Focus",
+          "value": "CTF and cybersecurity challenges"
+        },
+        {
+          "label": "Format",
+          "value": "Competitive event series"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What the event was"
+    },
+    {
+      "type": "paragraph",
+      "html": "ByteBeat combined a CTF format with broader cybersecurity challenges. The mix meant that recognising the type of problem in front of me mattered as much as knowing a particular tool. Some tasks rewarded careful reading; others depended on testing an assumption and checking the result."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I approached it"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Read the challenge set and ranked tasks by confidence and likely time cost.",
+        "Started with the security challenges where I could test hypotheses quickly.",
+        "Recorded each command, request, and observation so a solve could be reproduced.",
+        "Moved on when a task stopped producing new information, then returned with a fresh angle.",
+        "Compared notes with teammates when a challenge stalled.",
+        "Summarised the reusable method for each category afterwards."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I learned"
+    },
+    {
+      "type": "paragraph",
+      "html": "The event made the value of a repeatable process clear. When a challenge is unfamiliar, the reliable move is to reduce it to smaller questions: what is the input, what is the output, what changes when I alter one thing, and what evidence do I have? That approach carried directly into the way I test real applications."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills practised"
+    },
+    {
+      "type": "list",
+      "items": [
+        "CTF-style security testing",
+        "Web application security",
+        "Triage and task prioritisation",
+        "Reproducible evidence collection",
+        "Team collaboration",
+        "Technical documentation"
+      ]
+    }
+  ],
+  "dg-interns-hub": [
+    {
+      "type": "summary",
+      "title": "A project-based cybersecurity internship",
+      "html": "The DG Interns Hub internship was built around a practical security project. The work combined security concepts with implementation and problem solving, rather than treating the topics as separate theory modules.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Cybersecurity Project Intern"
+        },
+        {
+          "label": "Organisation",
+          "value": "DG Interns Hub"
+        },
+        {
+          "label": "Focus",
+          "value": "Security concepts · implementation · problem solving"
+        },
+        {
+          "label": "Format",
+          "value": "Project-based internship"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I worked on"
+    },
+    {
+      "type": "paragraph",
+      "html": "The internship was structured around a project rather than a fixed syllabus. That meant understanding the goal, breaking the work into smaller tasks, implementing each part, and checking whether the result actually solved the problem. Security concepts were applied as part of that process, not learned in isolation."
+    },
+    {
+      "type": "paragraph",
+      "html": "The most useful part was the feedback loop between implementation and review. A decision that looked reasonable on paper often needed adjusting once the behaviour was visible, and documenting those adjustments made the final result easier to explain."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I worked"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Read the project brief and clarified the expected outcome before starting.",
+        "Broke the work into smaller tasks and ordered them by dependency.",
+        "Implemented each part and tested it against the stated goal.",
+        "Recorded what changed, why it changed, and what evidence supported the result.",
+        "Reviewed the outcome for security gaps and practical improvements.",
+        "Summarised the project so the decisions could be followed by someone else."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I learned"
+    },
+    {
+      "type": "paragraph",
+      "html": "Project work makes security decisions concrete. It is not enough to know that a control exists; the useful questions are where it belongs, what it protects, and how it affects the people using the system. That perspective makes both implementation and reporting more practical."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Applied cybersecurity concepts",
+        "Project planning and task breakdown",
+        "Practical implementation",
+        "Testing and review",
+        "Structured problem solving",
+        "Technical documentation"
+      ]
+    }
+  ],
+  "extazee-networks": [
+    {
+      "type": "summary",
+      "title": "A practical look at network security",
+      "html": "At Extazee Software Solution I completed a network security internship covering networking concepts, security practices, and real-world environments. The work connected how networks move traffic with how that traffic is kept predictable and protected.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Network Security Intern"
+        },
+        {
+          "label": "Organisation",
+          "value": "Extazee Software Solution"
+        },
+        {
+          "label": "Focus",
+          "value": "Networking concepts and security practices"
+        },
+        {
+          "label": "Format",
+          "value": "Internship placement"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I worked on"
+    },
+    {
+      "type": "paragraph",
+      "html": "The internship focused on the practical side of networking and security. I learned how devices and services are expected to behave, why configuration matters, and how small changes can affect connectivity or security. The work was less about individual tools and more about understanding the environment they operate in."
+    },
+    {
+      "type": "paragraph",
+      "html": "Security practices were part of the daily routine rather than a separate topic. That meant paying attention to access, configuration, and the operational decisions that keep a network dependable."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I worked"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Learned the layout of the environment and the role of the main network components.",
+        "Observed how connectivity and security checks were performed in practice.",
+        "Asked why each control existed instead of only noting that it was enabled.",
+        "Documented the checks, observations, and lessons from each task.",
+        "Reviewed the relationship between networking decisions and security outcomes.",
+        "Summarised the practical lessons that applied to my own testing work."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I learned"
+    },
+    {
+      "type": "paragraph",
+      "html": "The internship gave me a healthier respect for operational constraints. A security recommendation has to survive real devices, existing configurations, and the people who depend on the network every day. That perspective makes testing and reporting more useful."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills demonstrated"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Networking concepts",
+        "Network security practices",
+        "Configuration awareness",
+        "Operational troubleshooting",
+        "Clear technical communication",
+        "Working within a real-world environment"
+      ]
+    }
+  ],
+  "nullclass-internship": [
+    {
+      "type": "summary",
+      "title": "Learning web security by testing real applications",
+      "html": "The Nullclass programme combined cybersecurity training with hands-on project work focused on real web applications. The goal was practical web security and vulnerability testing, not just familiarity with the terminology.",
+      "facts": [
+        {
+          "label": "Role",
+          "value": "Cybersecurity & Web Application Security Trainee"
+        },
+        {
+          "label": "Organisation",
+          "value": "Nullclass"
+        },
+        {
+          "label": "Focus",
+          "value": "Web application security and vulnerability testing"
+        },
+        {
+          "label": "Format",
+          "value": "Hands-on project training"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I worked on"
+    },
+    {
+      "type": "paragraph",
+      "html": "The programme was built around doing rather than only reading. I looked at how a web application is put together, chose places to test, and recorded what happened. That included the familiar surface of any web application: how it handles input, how it manages sessions, and how it decides what a user is allowed to access."
+    },
+    {
+      "type": "paragraph",
+      "html": "The important part was connecting a test to a result. A request that behaves unexpectedly is only the start; the useful work is confirming the behaviour, understanding its impact, and writing it down clearly enough for someone else to reproduce."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "How I worked"
+    },
+    {
+      "type": "steps",
+      "items": [
+        "Reviewed the application surface before choosing a place to test.",
+        "Tested input handling, sessions, and access decisions with authorised targets.",
+        "Confirmed each result instead of relying on a single unexpected response.",
+        "Captured the request, response, and conditions needed to reproduce the behaviour.",
+        "Documented the impact and the practical fix for each finding.",
+        "Reviewed the notes afterwards to separate a real issue from noise."
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "What I learned"
+    },
+    {
+      "type": "paragraph",
+      "html": "Testing a real application teaches you to respect context. The same behaviour can be harmless in one workflow and serious in another. A finding is only useful when someone else can reproduce it and understand why it matters."
+    },
+    {
+      "type": "paragraph",
+      "html": "The programme also reinforced the value of clear notes. Writing down the theory before testing makes it easier to notice when the evidence disagrees, and that is usually where the interesting result appears."
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "Skills practised"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Web application security",
+        "Vulnerability testing",
+        "Request and response analysis",
+        "Evidence capture",
+        "Impact assessment",
+        "Clear technical reporting"
+      ]
+    }
+  ]
+}

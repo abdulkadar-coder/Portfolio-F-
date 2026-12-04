@@ -1,0 +1,171 @@
+{
+  "galleries": {
+    "kidz-cubicle": [
+      {
+        "src": "/notes/kidz-cubicle/price-manipulation-report.png",
+        "alt": "Kidz Cubicle price manipulation report showing the modified purchase request",
+        "ratio": "3 / 2"
+      }
+    ]
+  },
+  "desktop": {},
+  "mobile": {},
+  "custom": {},
+  "short": {
+    "carenium": {
+      "platform": "Bug Bounty · Proof Verified",
+      "screens": [
+        "Proof of concept archived (screenshot / report evidence ready to attach)",
+        "Responsible disclosure submission"
+      ],
+      "challenge": "Detect overlooked security vulnerabilities across Carenium's web assets.",
+      "approach": "Combined manual endpoint inspection with structured security validation to confirm real-world impact.",
+      "result": "Security finding verified and documented with proof.",
+      "outcomes": [
+        "Proof of vulnerability archived",
+        "Responsible disclosure workflow followed"
+      ]
+    },
+    "snowkingdom": {
+      "platform": "Bug Bounty · Proof Verified",
+      "screens": [
+        "Proof of concept archived (screenshot / report evidence ready to attach)",
+        "Responsible disclosure submission"
+      ],
+      "challenge": "Audit Snowkingdom's live web surface for security misconfigurations or exploitable flaws.",
+      "approach": "Conducted non-destructive security testing and captured reproducible proof of the issue.",
+      "result": "Confirmed bug bounty finding with archived proof.",
+      "outcomes": [
+        "Supporting proof preserved for verification",
+        "Reproducible steps and impact documented"
+      ]
+    },
+    "kidz-cubicle": {
+      "platform": "Bug Bounty · Proof Verified",
+      "screens": [
+        "Proof of concept archived (screenshot / report evidence ready to attach)",
+        "Responsible disclosure submission"
+      ],
+      "challenge": "Identify security weaknesses in the live target surface without disrupting normal platform availability.",
+      "approach": "Performed methodical reconnaissance and manual testing, isolated the vulnerability, and compiled a clear proof-of-concept report.",
+      "result": "Valid finding documented with archived proof.",
+      "outcomes": [
+        "Proof of discovery archived and available on request",
+        "Structured reproduction steps for engineering remediation"
+      ]
+    },
+    "decko-ai": {
+      "platform": "Bug Bounty · Proof Verified",
+      "screens": [
+        "Proof of concept archived (screenshot / report evidence ready to attach)",
+        "Responsible disclosure submission"
+      ],
+      "challenge": "Evaluate application workflows and endpoints on Decko AI for exploitable edge cases.",
+      "approach": "Tested authentication, request handling, and application logic manually, capturing reproducible evidence.",
+      "result": "Confirmed security finding backed by archived proof.",
+      "outcomes": [
+        "Reproducible proof documented and archived",
+        "Actionable remediation notes prepared"
+      ]
+    },
+    "pharmafist": {
+      "platform": "Bug Bounty · Proof Verified",
+      "screens": [
+        "Proof of concept archived (screenshot / report evidence ready to attach)",
+        "Responsible disclosure submission"
+      ],
+      "challenge": "Assess web security posture and uncover risks impacting user or platform integrity.",
+      "approach": "Executed targeted vulnerability testing across exposed routes and documented the verified issue with supporting proof.",
+      "result": "Validated vulnerability report with proof archived.",
+      "outcomes": [
+        "Verified proof on file",
+        "Clear impact and mitigation summary"
+      ]
+    },
+    "iitm-hackathon": {
+      "platform": "Hackathon · NCSRC at IIT Madras",
+      "screens": [
+        "Cybersecurity problem-solving challenges",
+        "Team-based competitive technical tasks"
+      ],
+      "challenge": "Work through a competitive cybersecurity event with unfamiliar challenges and limited time.",
+      "approach": "Mapped the board first, split the work with teammates, stayed with a problem only while it produced new information, and recorded each attempt.",
+      "result": "Completed the hackathon with a written method for each challenge attempt.",
+      "outcomes": [
+        "A repeatable process for approaching unfamiliar security problems",
+        "Better habits for sharing partial findings with a team"
+      ]
+    },
+    "srm-bytebeat": {
+      "platform": "CTF · SRM Institute of Science and Technology",
+      "screens": [
+        "CTF and cybersecurity-focused challenges",
+        "Method notes and reproducible evidence"
+      ],
+      "challenge": "Handle a varied security challenge set that rewards practical judgement as much as technical knowledge.",
+      "approach": "Ranked tasks by confidence and cost, tested assumptions methodically, and recorded each command and observation before moving on.",
+      "result": "Took part in ByteBeat 2025 and summarised the reusable method for each category.",
+      "outcomes": [
+        "Structured CTF testing notes",
+        "A clearer triage process for unfamiliar problems"
+      ]
+    },
+    "into-the-void-2": {
+      "platform": "International CTF · Team P4X7",
+      "screens": [
+        "International CTF challenge board",
+        "Team solve notes and write-ups"
+      ],
+      "challenge": "Solve a mixed-difficulty international CTF board against the clock while contributing useful work to Team P4X7.",
+      "approach": "Read the full board, split categories, timeboxed each attempt, and shared partial findings so the team could finish stalled tasks.",
+      "result": "Competed with Team P4X7 and retained a written method for each solved challenge.",
+      "outcomes": [
+        "Repeatable solve notes for future CTF work",
+        "A clearer process for triage and timeboxing under pressure"
+      ]
+    },
+    "nullclass-internship": {
+      "platform": "Internship · Cybersecurity & Web Application Security",
+      "screens": [
+        "Hands-on testing of real web applications",
+        "Reproducible findings and technical notes"
+      ],
+      "challenge": "Build practical web application security skills through hands-on project work rather than theory alone.",
+      "approach": "Reviewed application behaviour, tested input and access decisions on authorised targets, and documented the evidence and impact behind each result.",
+      "result": "Completed the programme with practical web security and vulnerability-testing experience.",
+      "outcomes": [
+        "Hands-on web application security practice",
+        "A clearer process for reproducible findings and reporting"
+      ]
+    },
+    "extazee-networks": {
+      "platform": "Internship · Network Security",
+      "screens": [
+        "Networking concepts and security practices",
+        "Practical exposure to real-world environments"
+      ],
+      "challenge": "Connect networking theory with the security practices used in real environments.",
+      "approach": "Learned the environment, observed how connectivity and security checks were performed, and documented the reasoning behind each control.",
+      "result": "Completed a network security internship with practical exposure to real-world environments.",
+      "outcomes": [
+        "Practical understanding of networking and security practices",
+        "A stronger appreciation of operational constraints"
+      ]
+    },
+    "dg-interns-hub": {
+      "platform": "Internship · Cybersecurity Project",
+      "screens": [
+        "Project-based security implementation",
+        "Testing, review, and documentation"
+      ],
+      "challenge": "Apply cybersecurity concepts through a practical project with a clear outcome.",
+      "approach": "Broke the project into tasks, implemented and tested each part, reviewed the result for security gaps, and documented the decisions.",
+      "result": "Completed a project-based cybersecurity internship with a documented implementation.",
+      "outcomes": [
+        "Practical experience applying security concepts",
+        "Better habits for testing, review, and technical documentation"
+      ]
+    }
+  },
+  "long": {}
+}

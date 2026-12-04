@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "carenium",
+    "title": "Carenium – Supabase API credential exposure and unauthorized database access",
+    "description": "Carenium's website used a public database key, but the database rules did not limit what that key could read. A direct API request returned customer profiles — email, mobile, date of birth, policy, Aadhaar and PAN — instead of an access-denied error.",
+    "date": "2026-12-04",
+    "tags": [
+      "Bug Bounty",
+      "Supabase",
+      "Row Level Security",
+      "API Security"
+    ],
+    "project": "carenium",
+    "cover": "/notes/carenium/profiles-api-response.png",
+    "phone": null,
+    "tint": "#A7B49B",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "4 December 2026",
+    "type": "Security"
+  },
+  {
+    "slug": "snowkingdom",
+    "title": "Snow Kingdom – SQL injection leading to database enumeration and sensitive information exposure",
+    "description": "A page parameter was passed into a database query without safe handling, letting me enumerate the database — version, table names and row counts — and see customer, payment and partner data.",
+    "date": "2026-12-04",
+    "tags": [
+      "Bug Bounty",
+      "SQL Injection",
+      "MariaDB",
+      "Database Security"
+    ],
+    "project": "snowkingdom",
+    "cover": "/notes/snowkingdom/sql-injection-enumeration.png",
+    "phone": null,
+    "tint": "#E5B8C2",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "4 December 2026",
+    "type": "Security"
+  },
+  {
+    "slug": "kidz-cubicle",
+    "title": "Kidz Cubicle – Purchase price manipulation through insecure business logic",
+    "description": "The purchase flow trusted the browser to set package prices and totals, so those values could be changed before checkout without the server recalculating them.",
+    "date": "2026-12-04",
+    "tags": [
+      "Bug Bounty",
+      "Business Logic",
+      "API Security",
+      "E-commerce"
+    ],
+    "project": "kidz-cubicle",
+    "cover": "/notes/kidz-cubicle/price-manipulation-report.png",
+    "phone": null,
+    "tint": "#2447FF",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "4 December 2026",
+    "type": "Security"
+  },
+  {
+    "slug": "decko-ai",
+    "title": "Decko AI – Patient information disclosure through medical imaging API",
+    "description": "A medical imaging API returned patient-identifiable study information — name, ID, birth date, sex and study details — without a proper object-level access check.",
+    "date": "2026-12-04",
+    "tags": [
+      "Bug Bounty",
+      "Healthcare",
+      "Orthanc",
+      "BOLA"
+    ],
+    "project": "decko-ai",
+    "cover": "/notes/decko-ai/orthanc-study-response.png",
+    "phone": null,
+    "tint": "#8C79FF",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "4 December 2026",
+    "type": "Security"
+  },
+  {
+    "slug": "pharmafist",
+    "title": "Pharmafist – Cross-tenant BOLA resulting in unauthorized pharmacy information disclosure",
+    "description": "A normal Pharmacy Admin login could list pharmacies from other tenants through the collection API, exposing owner contact and business details.",
+    "date": "2026-12-04",
+    "tags": [
+      "Bug Bounty",
+      "BOLA",
+      "Tenant Isolation",
+      "API Security"
+    ],
+    "project": "pharmafist",
+    "cover": "/notes/pharmafist/cross-tenant-pharmacies.png",
+    "phone": null,
+    "tint": "#D86445",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "4 December 2026",
+    "type": "Security"
+  },
+  {
+    "slug": "into-the-void-2",
+    "title": "Into the Void 2.0 — international CTF with Team P4X7",
+    "description": "An international-level Capture The Flag competition organised by Exploit at Chennai Institute of Technology. I competed as part of Team P4X7, working through security challenges under time pressure.",
+    "date": "2025-11-01",
+    "tags": [
+      "CTF",
+      "International",
+      "Team P4X7",
+      "Problem Solving"
+    ],
+    "project": "into-the-void-2",
+    "cover": "/notes/into-the-void-2/certificate.jpeg",
+    "phone": null,
+    "tint": "#8C79FF",
+    "plainCover": false,
+    "minutes": 4,
+    "formattedDate": "2025",
+    "type": "CTF"
+  },
+  {
+    "slug": "iitm-hackathon",
+    "title": "Hackathon 2025 — cybersecurity problem-solving at IIT Madras",
+    "description": "A cybersecurity hackathon organised by the National Cyber Security Research Council (NCSRC) at IIT Madras. I worked through competitive security challenges in a team and documented the approach behind each attempt.",
+    "date": "2025-10-01",
+    "tags": [
+      "Hackathon",
+      "Cybersecurity",
+      "Teamwork",
+      "Problem Solving"
+    ],
+    "project": "iitm-hackathon",
+    "cover": "/notes/iitm-hackathon/certificate.png",
+    "phone": null,
+    "tint": "#2447FF",
+    "plainCover": false,
+    "minutes": 4,
+    "formattedDate": "2025",
+    "type": "Hackathon"
+  },
+  {
+    "slug": "srm-bytebeat",
+    "title": "ByteBeat 2025 — CTF and cybersecurity challenges at SRM",
+    "description": "ByteBeat 2025 was an event series run by the Department of Networking and Communications at SRM Institute of Science and Technology. I took part in CTF and cybersecurity-focused challenges and kept notes on the methods used.",
+    "date": "2025-09-01",
+    "tags": [
+      "CTF",
+      "Web Security",
+      "Cybersecurity",
+      "Teamwork"
+    ],
+    "project": "srm-bytebeat",
+    "cover": "/notes/srm-bytebeat/certificate.jpg",
+    "phone": null,
+    "tint": "#E5B8C2",
+    "plainCover": false,
+    "minutes": 4,
+    "formattedDate": "2025",
+    "type": "CTF"
+  },
+  {
+    "slug": "dg-interns-hub",
+    "title": "DG Interns Hub — cybersecurity project internship",
+    "description": "A project-based cybersecurity internship built around hands-on security concepts, practical implementation and real-world problem solving.",
+    "date": "2025-03-01",
+    "tags": [
+      "Internship",
+      "Cybersecurity",
+      "Project Work",
+      "Problem Solving"
+    ],
+    "project": "dg-interns-hub",
+    "cover": "/notes/dg-interns-hub/certificate.jpeg",
+    "phone": null,
+    "tint": "#D86445",
+    "plainCover": false,
+    "minutes": 4,
+    "formattedDate": "2025",
+    "type": "Internship"
+  },
+  {
+    "slug": "extazee-networks",
+    "title": "Extazee Software Solution — network security internship",
+    "description": "A network security internship covering networking concepts, security practices and real-world environments. I gained practical exposure to how networks are configured, monitored and defended.",
+    "date": "2025-02-01",
+    "tags": [
+      "Internship",
+      "Network Security",
+      "Networking",
+      "Security Practices"
+    ],
+    "project": "extazee-networks",
+    "cover": "/notes/extazee-networks/certificate.png",
+    "phone": null,
+    "tint": "#A7B49B",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "2025",
+    "type": "Internship"
+  },
+  {
+    "slug": "nullclass-internship",
+    "title": "Nullclass — cybersecurity and web application security training",
+    "description": "A cybersecurity training programme with hands-on project work focused on testing real web applications. I practised web security and vulnerability testing rather than only reading theory.",
+    "date": "2025-01-01",
+    "tags": [
+      "Internship",
+      "Web Application Security",
+      "Vulnerability Testing",
+      "Cybersecurity"
+    ],
+    "project": "nullclass-internship",
+    "cover": "/notes/nullclass-internship/certificate.png",
+    "phone": null,
+    "tint": "#2447FF",
+    "plainCover": false,
+    "minutes": 5,
+    "formattedDate": "2025",
+    "type": "Internship"
+  }
+]
